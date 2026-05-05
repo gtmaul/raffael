@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maurício | Desenvolvedor em Formação</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .glass-panel {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #60A5FA, #818CF8, #C084FC);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .card-hover:hover {
+            border-color: rgba(255,255,255,0.2);
+            transform: translateY(-4px);
+        }
+        .tech-badge {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        .skill-bar {
+            background: linear-gradient(to right, #2563EB, #4F46E5);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        .glow {
+            box-shadow: 0 0 60px rgba(37, 99, 235, 0.3);
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .pulse-dot {
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-[#0B1221] text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-[#0B1221]/90 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="#" class="text-xl font-semibold">
+                    <span class="gradient-text">Maurício</span>
+                    <span class="text-slate-500 text-sm ml-2">| Dev</span>
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#sobre" class="text-slate-400 hover:text-white transition-colors text-sm">Sobre</a>
+                    <a href="#habilidades" class="text-slate-400 hover:text-white transition-colors text-sm">Habilidades</a>
+                    <a href="#projetos" class="text-slate-400 hover:text-white transition-colors text-sm">Projetos</a>
+                    <a href="#formacao" class="text-slate-400 hover:text-white transition-colors text-sm">Formação</a>
+                    <a href="#contato" class="bg-blue-600 hover:bg-blue-500 px-5 py-2 rounded-lg text-sm font-medium transition-all">
+                        Contato
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="menuBtn" class="md:hidden p-2 border border-slate-700 rounded-lg">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 border-t border-slate-800 pt-4">
+                <div class="flex flex-col gap-4">
+                    <a href="#sobre" class="text-slate-400 hover:text-white transition-colors">Sobre</a>
+                    <a href="#habilidades" class="text-slate-400 hover:text-white transition-colors">Habilidades</a>
+                    <a href="#projetos" class="text-slate-400 hover:text-white transition-colors">Projetos</a>
+                    <a href="#formacao" class="text-slate-400 hover:text-white transition-colors">Formação</a>
+                    <a href="#contato" class="bg-blue-600 hover:bg-blue-500 px-4 py-2 rounded-lg text-sm font-medium text-center transition-all">
+                        Contato
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="sobre" class="min-h-screen flex items-center relative overflow-hidden pt-20">
+        <!-- Background Elements -->
+        <div class="absolute inset-0">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-blue-500/20 rounded-full blur-[100px]"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-purple-500/20 rounded-full blur-[120px]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="order-2 lg:order-1">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-green-500/30 bg-green-500/10 mb-6">
+                        <span class="w-2 h-2 bg-green-400 rounded-full pulse-dot"></span>
+                        <span class="text-green-400 text-sm font-medium">Disponível para oportunidades</span>
+                    </div>
+
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-semibold leading-tight tracking-tight mb-6">
+                        Olá, sou o<br>
+                        <span class="gradient-text">Raffael Victor</span>
+                    </h1>
+
+                    <p class="text-xl text-slate-300 mb-4">
+                        Estudante de <span class="text-blue-400 font-medium">Análise e Desenvolvimento de Sistemas</span>
+                    </p>
+
+                    <p class="text-lg text-slate-400 leading-relaxed mb-8 max-w-lg">
+                        Apaixonado por desenvolvimento de software, aprendizado contínuo e resolução de problemas através da tecnologia. Busco transformar ideias em soluções funcionais e eficientes.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 mb-10">
+                        <a href="#projetos" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 px-6 py-3 rounded-lg font-medium transition-all shadow-lg shadow-blue-600/30">
+                            Ver Projetos
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#contato" class="inline-flex items-center gap-2 glass-panel px-6 py-3 rounded-lg font-medium hover:bg-white/10 transition-all">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                            Entre em Contato
+                        </a>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="grid grid-cols-3 gap-8">
+                        <div class="text-center">
+                            <p class="text-3xl font-bold gradient-text">5+</p>
+                            <p class="text-slate-500 text-sm">Projetos</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold gradient-text">10+</p>
+                            <p class="text-slate-500 text-sm">Tecnologias</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold gradient-text">2+</p>
+                            <p class="text-slate-500 text-sm">Anos Estudando</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Avatar -->
+                <div class="order-1 lg:order-2 flex justify-center">
+                    <div class="relative float-animation">
+                        <div class="w-64 h-64 md:w-80 md:h-80 rounded-full glow bg-gradient-to-br from-blue-500 to-purple-600 p-1">
+                            <div class="w-full h-full rounded-full bg-[#0f172a] flex items-center justify-center">
+                                <span class="text-6xl md:text-8xl font-bold gradient-text">M</span>
+                            </div>
+                        </div>
+                        <!-- Floating Elements -->
+                        <div class="absolute -top-4 -right-4 glass-panel p-3 rounded-xl">
+                            <i data-lucide="code-2" class="w-6 h-6 text-blue-400"></i>
+                        </div>
+                        <div class="absolute -bottom-4 -left-4 glass-panel p-3 rounded-xl">
+                            <i data-lucide="database" class="w-6 h-6 text-purple-400"></i>
+                        </div>
+                        <div class="absolute top-1/2 -right-8 glass-panel p-3 rounded-xl">
+                            <i data-lucide="git-branch" class="w-6 h-6 text-green-400"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="habilidades" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <span class="text-blue-400 text-sm font-medium uppercase tracking-widest">Habilidades</span>
+                <h2 class="text-3xl md:text-4xl font-semibold mt-4 tracking-tight">
+                    Tecnologias que <span class="gradient-text">domino</span>
+                </h2>
+                <p class="text-slate-400 mt-4 max-w-2xl mx-auto">
+                    Ferramentas e tecnologias que utilizo para transformar ideias em soluções funcionais.
+                </p>
+            </div>
+
+            <!-- Skills Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Frontend -->
+                <div class="glass-panel p-6 rounded-2xl card-hover transition-all duration-300">
+                    <div class="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="monitor" class="w-6 h-6 text-blue-400"></i>
+                    </div>
+                    <h3 class="text-xl font-medium mb-4">Front-end</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-slate-300">HTML5</span>
+                                <span class="text-blue-400">90%</span>
+                            </div>
+                            <div class="h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full skill-bar rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-slate-300">CSS3</span>
+                                <span class="text-blue-400">85%</span>
+                            </div>
+                            <div class="h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full skill-bar rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-slate-300">JavaScript</span>
+                                <span class="text-blue-400">75%</span>
+                            </div>
+                            <div class="h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full skill-bar rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Backend -->
+                <div class="glass-panel p-6 rounded-2xl card-hover transition-all duration-300">
+                    <div class="w-12 h-12 bg-purple-500/10 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="server" class="w-6 h-6 text-purple-400"></i>
+                    </div>
+                    <h3 class="text-xl font-medium mb-4">Back-end</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-slate-300">Python</span>
+                                <span class="text-purple-400">80%</span>
+                            </div>
+                            <div class="h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-purple-600 to-purple-400 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-slate-300">Node.js</span>
+                                <span class="text-purple-400">60%</span>
+                            </div>
+                            <div class="h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-purple-600 to-purple-400 rounded-full" style="width: 60%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Database -->
+                <div class="glass-panel p-6 rounded-2xl card-hover transition-all duration-300">
+                    <div class="w-12 h-12 bg-green-500/10 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="database" class="w-6 h-6 text-green-400"></i>
+                    </div>
+                    <h3 class="text-xl font-medium mb-4">Banco de Dados</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-slate-300">MySQL</span>
+                                <span class="text-green-400">75%</span>
+                            </div>
+                            <div class="h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-green-600 to-green-400 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-slate-300">PostgreSQL</span>
+                                <span class="text-green-400">70%</span>
+                            </div>
+                            <div class="h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-green-600 to-green-400 rounded-full" style="width: 70%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools -->
+                <div class="glass-panel p-6 rounded-2xl card-hover transition-all duration-300">
+                    <div class="w-12 h-12 bg-orange-500/10 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="wrench" class="w-6 h-6 text-orange-400"></i>
+                    </div>
+                    <h3 class="text-xl font-medium mb-4">Ferramentas</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tech-badge px-3 py-1.5 rounded-lg text-blue-400 text-sm">Git</span>
+                        <span class="tech-badge px-3 py-1.5 rounded-lg text-blue-400 text-sm">GitHub</span>
+                        <span class="tech-badge px-3 py-1.5 rounded-lg text-blue-400 text-sm">VS Code</span>
+                        <span class="tech-badge px-3 py-1.5 rounded-lg text-blue-400 text-sm">Figma</span>
+                    </div>
+                </div>
+
+                <!-- Frameworks -->
+                <div class="glass-panel p-6 rounded-2xl card-hover transition-all duration-300">
+                    <div class="w-12 h-12 bg-cyan-500/10 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="layers" class="w-6 h-6 text-cyan-400"></i>
+                    </div>
+                    <h3 class="text-xl font-medium mb-4">Frameworks</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tech-badge px-3 py-1.5 rounded-lg text-cyan-400 text-sm">React</span>
+                        <span class="tech-badge px-3 py-1.5 rounded-lg text-cyan-400 text-sm">Bootstrap</span>
+                        <span class="tech-badge px-3 py-1.5 rounded-lg text-cyan-400 text-sm">Tailwind CSS</span>
+                        <span class="tech-badge px-3 py-1.5 rounded-lg text-cyan-400 text-sm">Flask</span>
+                    </div>
+                </div>
+
+                <!-- Learning -->
+                <div class="glass-panel p-6 rounded-2xl card-hover transition-all duration-300 border-dashed border-slate-700">
+                    <div class="w-12 h-12 bg-pink-500/10 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="rocket" class="w-6 h-6 text-pink-400"></i>
+                    </div>
+                    <h3 class="text-xl font-medium mb-4">Aprendendo</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-pink-500/10 border border-pink-500/20 px-3 py-1.5 rounded-lg text-pink-400 text-sm">TypeScript</span>
+                        <span class="bg-pink-500/10 border border-pink-500/20 px-3 py-1.5 rounded-lg text-pink-400 text-sm">AWS</span>
+                        <span class="bg-pink-500/10 border border-pink-500/20 px-3 py-1.5 rounded-lg text-pink-400 text-sm">Docker</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projetos" class="py-24 bg-[#0f172a]">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <span class="text-blue-400 text-sm font-medium uppercase tracking-widest">Portfólio</span>
+                <h2 class="text-3xl md:text-4xl font-semibold mt-4 tracking-tight">
+                    Projetos <span class="gradient-text">destacados</span>
+                </h2>
+                <p class="text-slate-400 mt-4 max-w-2xl mx-auto">
+                    Soluções práticas que desenvolvem habilidades técnicas e resolvem problemas reais.
+                </p>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project 1 -->
+                <div class="group glass-panel rounded-2xl overflow-hidden card-hover transition-all duration-300">
+                    <div class="relative h-48 bg-gradient-to-br from-blue-600/20 to-purple-600/20 overflow-hidden">
+                        <img src="https://picsum.photos/seed/taskmanager2024/600/400.jpg" alt="Task Manager" class="w-full h-full object-cover opacity-50 group-hover:opacity-70 group-hover:scale-105 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#151f32] to-transparent"></div>
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-blue-600/80 backdrop-blur px-3 py-1 rounded-full text-xs font-medium">Full Stack</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">Task Manager Pro</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            Aplicação web para gerenciamento de tarefas pessoais com funcionalidades de categorização, priorização e lembretes por email.
+                        </p>
+                        <div class="mb-4 p-3 bg-slate-800/50 rounded-lg">
+                            <p class="text-xs text-slate-500 mb-1">Problema que resolve:</p>
+                            <p class="text-sm text-slate-300">Organização pessoal e aumento de produtividade no dia a dia.</p>
+                        </div>
+                        
+                        <div class="mb-5">
+                            <h4 class="text-xs text-slate-500 uppercase tracking-wider mb-2">Tecnologias</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-slate-800 px-2.5 py-1 rounded text-xs text-slate-300">Python</span>
+                                <span class="bg-slate-800 px-2.5 py-1 rounded text-xs text-slate-300">Flask</span>
+                                <span class="bg-slate-800 px-2.5 py-1 rounded text-xs text-slate-300">MySQL</span>
+                                <span class="bg-slate-800 px-2.5 py-1 rounded text-xs text-slate-300">Bootstrap</span>
+                            </div>
+                        </div>
+
+                        <a href="https://github.com/mauriciopassos/task-manager" target="_blank" class="flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 py-2.5 rounded-lg text-sm transition-colors">
+                            <i data-lucide="github" class="w-4 h-4"></i>
+                            Ver no GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="group glass-panel rounded-2xl overflow-hidden card-hover transition-all duration-300">
+                    <div class="relative h-48 bg-gradient-to-br from-green-600/20 to-cyan-600/20 overflow-hidden">
+                        <img src="https://picsum.photos/seed/ecommerce2024/600/400.jpg" alt="E-commerce" class="w-full h-full object-cover opacity-50 group-hover:opacity-70 group-hover:scale-105 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#151f32] to-transparent"></div>
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-green-600/80 backdrop-blur px-3 py-1 rounded-full text-xs font-medium">Front-end</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">E-Commerce Dashboard</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            Painel administrativo para gerenciamento de lojas online com visualização de vendas, estoque e relatórios em tempo real.
+                        </p>
+                        <div class="mb-4 p-3 bg-slate-800/50 rounded-lg">
+                            <p class="text-xs text-slate-500 mb-1">Problema que resolve:</p>
+                            <p class="text-sm text-slate-300">Controle financeiro e operacional de pequenos negócios.</p>
+                        </div>
+                        
+                        <div class="mb-5">
+                            <h4 class="text-xs text-slate-500 uppercase tracking-wider mb-2">Tecnologias</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-slate-800 px-2.5 py-1 rounded text-xs text-slate-300">React</span>
+                                <span class="bg-slate-800 px-2.5 py-1 rounded text-xs text-slate-300">JavaScript</span>
+                                <span class="bg-slate-800 px-2.5 py-1 rounded text-xs text-slate-300">Tailwind CSS</span>
+                                <span class="bg-slate-800 px-2.5 py-1 rounded text-xs text-slate-300">Chart.js</span>
+                            </div>
+                        </div>
+
+                        <a href="https://github.com/mauriciopassos/ecommerce-dashboard" target="_blank" class="flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 py-2.5 rounded-lg text-sm transition-colors">
+                            <i data-lucide="github" class="w-4 h-4"></i>
+                            Ver no GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="group glass-panel rounded-2xl overflow-hidden card-hover transition-all duration-300">
+                    <div class="relative h-48 bg-gradient-to-br from-purple-600/20 to-pink-600/20 overflow-hidden">
+                        <img src="https://picsum.photos/seed/apiblog2024/600/400.jpg" alt="API REST" class="w-full h-full object-cover opacity-50 group-hover:opacity-70 group-hover:scale-105 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#151f32] to-transparent"></div>
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-purple-600/80 backdrop-blur px-3 py-1 rounded-full text-xs font-medium">Back-end</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">API REST - Blog</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            API RESTful completa para sistema de blog com autenticação JWT, CRUD de posts, comentários e documentação Swagger.
+                        </p>
+                        <div class="mb-4 p-3 bg-slate-800/50 rounded-lg">
+                            <p class="text-xs text-slate-500 mb-1">Problema que resolve:</p>
+                            <p class="text-sm text-slate-300">Backend escalável e documentado para integração com diferentes frontends.</p>
+                        </div>
+                        
+                        <div class="mb-5">
+                            <h4 class="text-xs text-slate-500 uppercase tracking-wider mb-2">Tecnologias</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-slate-800 px-2.5 py-1 rounded text-xs text-slate-300">Node.js</span>
+                                <span class="bg-slate-800 px-2.5 py-1 rounded text-xs text-slate-300">Express</span>
+                                <span class="bg-slate-800 px-2.5 py-1 rounded text-xs text-slate-300">PostgreSQL</span>
+                                <span class="bg-slate-800 px-2.5 py-1 rounded text-xs text-slate-300">JWT</span>
+                            </div>
+                        </div>
+
+                        <a href="https://github.com/mauriciopassos/blog-api" target="_blank" class="flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 py-2.5 rounded-lg text-sm transition-colors">
+                            <i data-lucide="github" class="w-4 h-4"></i>
+                            Ver no GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="group glass-panel rounded-2xl overflow-hidden card-hover transition-all duration-300">
+                    <div class="relative h-48 bg-gradient-to-br from-orange-600/20 to-yellow-600/20 overflow-hidden">
+                        <img src="https://picsum.photos/seed/webscraper2024/600/400.jpg" alt="Automação" class="w-full h-full object-cover opacity-50 group-hover:opacity-70 group-hover:scale-105 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#151f32] to-transparent"></div>
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-orange-600/80 backdrop-blur px-3 py-1 rounded-full text-xs font-medium">Automação</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">Web Scraper - Preços</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            Sistema de automação para monitoramento de preços em e-commerces com alertas automáticos por email.
+                        </p>
+                        <div class="mb-4 p-3 bg-slate-800/50 rounded-lg">
+                            <p class="text-xs text-slate-500 mb-1">Problema que resolve:</p>
+                            <p class="text-sm text-slate-300">Ajuda consumidores a encontrar o melhor momento para compra e economizar.</p>
+                        </div>
+                        
+                        <div class="mb-5">
+                            <h4 class="text-xs text-slate-500 uppercase tracking-wider mb-2">Tecnologias</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-slate-800 px-2.5 py-1 rounded text-xs text-slate-300">Python</span>
+                                <span class="bg-slate-800 px-2.5 py-1 rounded text-xs text-slate-300">BeautifulSoup</span>
+                                <span class="bg-slate-800 px-2.5 py-1 rounded text-xs text-slate-300">Selenium</span>
+                                <span class="bg-slate-800 px-2.5 py-1 rounded text-xs text-slate-300">SQLite</span>
+                            </div>
+                        </div>
+
+                        <a href="https://github.com/mauriciopassos/price-scraper" target="_blank" class="flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 py-2.5 rounded-lg text-sm transition-colors">
+                            <i data-lucide="github" class="w-4 h-4"></i>
+                            Ver no GitHub
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- View More -->
+            <div class="text-center mt-12">
+                <a href="https://github.com/mauriciopassos" target="_blank" class="inline-flex items-center gap-2 glass-panel px-6 py-3 rounded-lg hover:bg-white/10 transition-all">
+                    <i data-lucide="github" class="w-5 h-5"></i>
+                    Ver todos os projetos no GitHub
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="formacao" class="py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <span class="text-blue-400 text-sm font-medium uppercase tracking-widest">Formação</span>
+                <h2 class="text-3xl md:text-4xl font-semibold mt-4 tracking-tight">
+                    Minha <span class="gradient-text">trajetória</span> acadêmica
+                </h2>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8 items-start">
+                
+                <!-- Main Education Card -->
+                <div class="glass-panel p-8 rounded-2xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-3xl"></div>
+                    
+                    <div class="flex items-start gap-4 mb-6">
+                        <div class="w-14 h-14 bg-blue-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="graduation-cap" class="w-7 h-7 text-blue-400"></i>
+                        </div>
+                        <div>
+                            <span class="bg-green-500/20 text-green-400 px-3 py-1 rounded-full text-xs font-medium">Em andamento</span>
+                            <h3 class="text-xl font-semibold mt-2">Análise e Desenvolvimento de Sistemas</h3>
+                            <p class="text-slate-400 text-sm mt-1">Graduação Tecnológica • 2023 - 2025</p>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-400 leading-relaxed mb-6">
+                        Curso focado no desenvolvimento de competências para projetar, documentar, especificar, implementar e manter sistemas computacionais e aplicações web.
+                    </p>
+
+                    <div class="space-y-3">
+                        <h4 class="text-sm font-medium text-slate-300">Principais conhecimentos:</h4>
+                        <ul class="grid grid-cols-2 gap-y-2 gap-x-4 text-sm text-slate-400">
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle" class="w-4 h-4 text-green-400 flex-shrink-0"></i>
+                                Programação Orientada a Objetos
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle" class="w-4 h-4 text-green-400 flex-shrink-0"></i>
+                                Estrutura de Dados
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle" class="w-4 h-4 text-green-400 flex-shrink-0"></i>
+                                Banco de Dados
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle" class="w-4 h-4 text-green-400 flex-shrink-0"></i>
+                                Engenharia de Software
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle" class="w-4 h-4 text-green-400 flex-shrink-0"></i>
+                                Desenvolvimento Web
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle" class="w-4 h-4 text-green-400 flex-shrink-0"></i>
+                                APIs e Microserviços
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Side Cards -->
+                <div class="space-y-6">
+                    <!-- Certifications -->
+                    <div class="glass-panel p-6 rounded-2xl">
+                        <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                            <i data-lucide="award" class="w-5 h-5 text-yellow-400"></i>
+                            Certificações e Cursos
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-4 p-3 bg-slate-800/50 rounded-xl">
+                                <div class="w-10 h-10 bg-blue-500/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="code" class="w-5 h-5 text-blue-400"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-sm">Lógica de Programação</p>
+                                    <p class="text-slate-500 text-xs">Curso Completo • 40h</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 p-3 bg-slate-800/50 rounded-xl">
+                                <div class="w-10 h-10 bg-green-500/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="database" class="w-5 h-5 text-green-400"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-sm">MySQL - Banco de Dados</p>
+                                    <p class="text-slate-500 text-xs">Udemy • 35h</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 p-3 bg-slate-800/50 rounded-xl">
+                                <div class="w-10 h-10 bg-purple-500/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="git-branch" class="w-5 h-5 text-purple-400"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-sm">Git e GitHub</p>
+                                    <p class="text-slate-500 text-xs">Bootcamp • 20h</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="glass-panel p-6 rounded-2xl text-center">
+                            <p class="text-4xl font-bold gradient-text">150+</p>
+                            <p class="text-slate-500 text-sm mt-1">Horas de estudo</p>
+                        </div>
+                        <div class="glass-panel p-6 rounded-2xl text-center">
+                            <p class="text-4xl font-bold gradient-text">20+</p>
+                            <p class="text-slate-500 text-sm mt-1">Cursos concluídos</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Soft Skills Section -->
+    <section class="py-24 bg-[#0f172a]">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <span class="text-blue-400 text-sm font-medium uppercase tracking-widest">Diferenciais</span>
+                <h2 class="text-3xl md:text-4xl font-semibold mt-4 tracking-tight">
+                    Soft <span class="gradient-text">Skills</span>
+                </h2>
+                <p class="text-slate-400 mt-4 max-w-2xl mx-auto">
+                    Competências comportamentais que fazem a diferença no ambiente de trabalho.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Soft Skill 1 -->
+                <div class="glass-panel p-6 rounded-2xl text-center card-hover transition-all duration-300">
+                    <div class="w-16 h-16 bg-blue-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="users" class="w-8 h-8 text-blue-400"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Trabalho em Equipe</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Colaboração efetiva, comunicação clara e contribuição ativa para objetivos comuns.
+                    </p>
+                </div>
+
+                <!-- Soft Skill 2 -->
+                <div class="glass-panel p-6 rounded-2xl text-center card-hover transition-all duration-300">
+                    <div class="w-16 h-16 bg-purple-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="lightbulb" class="w-8 h-8 text-purple-400"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Resolução de Problemas</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Pensamento analítico e criatividade para encontrar soluções eficientes e inovadoras.
+                    </p>
+                </div>
+
+                <!-- Soft Skill 3 -->
+                <div class="glass-panel p-6 rounded-2xl text-center card-hover transition-all duration-300">
+                    <div class="w-16 h-16 bg-green-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="rocket" class="w-8 h-8 text-green-400"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Vontade de Aprender</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Curiosidade constante e dedicação ao aprendizado contínuo de novas tecnologias.
+                    </p>
+                </div>
+
+                <!-- Soft Skill 4 -->
+                <div class="glass-panel p-6 rounded-2xl text-center card-hover transition-all duration-300">
+                    <div class="w-16 h-16 bg-orange-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="target" class="w-8 h-8 text-orange-400"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Organização</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Gestão eficiente do tempo, priorização de tarefas e metodologias ágeis.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contato" class="py-24 relative overflow-hidden">
+        <!-- Background -->
+        <div class="absolute inset-0">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-[150px]"></div>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-6 relative z-10">
+            <!-- Section Header -->
+            <div class="text-center mb-12">
+                <span class="text-blue-400 text-sm font-medium uppercase tracking-widest">Contato</span>
+                <h2 class="text-3xl md:text-4xl font-semibold mt-4 tracking-tight">
+                    Vamos <span class="gradient-text">conversar?</span>
+                </h2>
+                <p class="text-slate-400 mt-4 max-w-xl mx-auto">
+                    Estou sempre aberto a novas oportunidades e desafios. Entre em contato!
+                </p>
+            </div>
+
+            <!-- Contact Card -->
+            <div class="glass-panel p-8 md:p-12 rounded-2xl glow">
+                <div class="grid md:grid-cols-3 gap-6">
+                    
+                    <!-- Email -->
+                    <a href="mailto:passosmauricio445@gmail.com" class="group flex flex-col items-center text-center p-6 bg-slate-800/50 rounded-xl hover:bg-slate-800 transition-all">
+                        <div class="w-14 h-14 bg-blue-500/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-blue-500/20 transition-colors">
+                            <i data-lucide="mail" class="w-7 h-7 text-blue-400"></i>
+                        </div>
+                        <h3 class="font-semibold mb-1">Email</h3>
+                        <p class="text-slate-400 text-sm break-all">passosmauricio445@gmail.com</p>
+                    </a>
+
+                    <!-- LinkedIn -->
+                    <a href="https://linkedin.com/in/mauriciopassos" target="_blank" class="group flex flex-col items-center text-center p-6 bg-slate-800/50 rounded-xl hover:bg-slate-800 transition-all">
+                        <div class="w-14 h-14 bg-blue-500/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-blue-500/20 transition-colors">
+                            <i data-lucide="linkedin" class="w-7 h-7 text-blue-400"></i>
+                        </div>
+                        <h3 class="font-semibold mb-1">LinkedIn</h3>
+                        <p class="text-slate-400 text-sm">/in/mauriciopassos</p>
+                    </a>
+
+                    <!-- GitHub -->
+                    <a href="https://github.com/mauriciopassos" target="_blank" class="group flex flex-col items-center text-center p-6 bg-slate-800/50 rounded-xl hover:bg-slate-800 transition-all">
+                        <div class="w-14 h-14 bg-purple-500/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-purple-500/20 transition-colors">
+                            <i data-lucide="github" class="w-7 h-7 text-purple-400"></i>
+                        </div>
+                        <h3 class="font-semibold mb-1">GitHub</h3>
+                        <p class="text-slate-400 text-sm">@mauriciopassos</p>
+                    </a>
+
+                </div>
+
+                <!-- CTA -->
+                <div class="text-center mt-8 pt-8 border-t border-slate-700">
+                    <p class="text-slate-400 mb-4">Interessado em trabalhar juntos?</p>
+                    <a href="mailto:passosmauricio445@gmail.com" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 px-8 py-4 rounded-xl font-medium transition-all shadow-lg shadow-blue-600/30">
+                        <i data-lucide="send" class="w-5 h-5"></i>
+                        Enviar uma mensagem
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-slate-500 text-sm">
+                    © 2024 Maurício. Todos os direitos reservados.
+                </p>
+                <div class="flex items-center gap-6">
+                    <a href="mailto:passosmauricio445@gmail.com" class="text-slate-500 hover:text-white transition-colors">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/mauriciopassos" target="_blank" class="text-slate-500 hover:text-white transition-colors">
+                        <i data-lucide="linkedin" class="w-5 h-5"></i>
+                    </a>
+                    <a href="https://github.com/mauriciopassos" target="_blank" class="text-slate-500 hover:text-white transition-colors">
+                        <i data-lucide="github" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking on links
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar effect on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>
